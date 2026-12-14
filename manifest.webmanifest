@@ -1,0 +1,19 @@
+{
+  "name": "버킷메이트 — 버킷리스트 실행 서비스",
+  "short_name": "버킷메이트",
+  "description": "상황을 고르면 버킷리스트 추천, D-Day 준비 체크리스트, 시간대별 일정, 예약 연결, 컨시어지 요청서까지 만들어 주는 서비스.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f7f9",
+  "theme_color": "#1f5eff",
+  "categories": ["travel", "lifestyle", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
