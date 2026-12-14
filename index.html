@@ -186,9 +186,7 @@ img,svg{max-width:100%;display:block}
 }
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
 .hero-grid{position:relative;display:grid;gap:40px;padding-top:44px;padding-bottom:56px}
-@media (min-width:960px){
-  .hero-grid{grid-template-columns:1.06fr .94fr;align-items:center;gap:48px;padding-top:64px;padding-bottom:76px}
-}
+@media (min-width:960px){ .hero-grid{grid-template-columns:1.06fr .94fr;align-items:center;gap:48px;padding-top:64px;padding-bottom:60px} }
 .hero-copy{min-width:0}
 .pill-eyebrow{
   display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;letter-spacing:-0.01em;
@@ -262,7 +260,7 @@ h1.hero-title em{font-style:normal;color:var(--brand);white-space:nowrap;backgro
 .step.done{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 30%, transparent);background:var(--ok-soft)}
 .step.done i{background:var(--ok);color:#fff}
 @media (min-width:880px){
-  .stepper-wrap{position:sticky;top:var(--hd);z-index:50;padding:10px 0 6px;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .stepper-wrap{position:sticky;top:var(--hd);z-index:50;padding:10px 0 8px;background:var(--bg);border-bottom:1px solid var(--line)}
 }
 
 /* ---------------- cards ---------------- */
@@ -275,10 +273,21 @@ h1.hero-title em{font-style:normal;color:var(--brand);white-space:nowrap;backgro
 .panel-title .dot{width:7px;height:7px;border-radius:50%;background:var(--brand);flex:0 0 auto}
 .hint{font-size:13.5px;color:var(--muted);line-height:1.65}
 .label{font-size:13px;font-weight:800;color:var(--ink-2)}
-.fieldset{border:0;padding:0;margin:0}
-.fieldset + .fieldset{margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
+.fieldset{border:0;padding:0;margin:0;min-width:0}
+.fieldset + .fieldset{margin-top:30px}
 .fieldset legend{padding:0;margin-bottom:12px;font-size:14px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px;letter-spacing:-0.02em}
+.step-head-note{font-size:13px}
 .fieldset legend .tag{font-size:11px;color:var(--muted);font-weight:700;background:var(--bg-soft);padding:3px 8px;border-radius:7px}
+
+/* 필수 선택 카드: 넓은 화면에서 2단 배치 */
+@media (min-width:980px){
+  .prefs{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;row-gap:32px;align-items:start;padding:34px 38px}
+  .prefs>.fieldset{margin:0}
+  .prefs>.fieldset+.fieldset{margin-top:0}
+  .prefs>.fieldset:nth-of-type(5){grid-column:1 / -1}
+  .prefs>div:last-child{grid-column:1 / -1;margin-top:0}
+  .prefs>div:last-child .btn-lg{max-width:420px}
+}
 
 /* chips */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -323,6 +332,19 @@ h1.hero-title em{font-style:normal;color:var(--brand);white-space:nowrap;backgro
 .why b{color:var(--ink);font-weight:800}
 .mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;margin:14px 0 0}
 @media (max-width:430px){ .mini-grid{grid-template-columns:1fr} }
+
+/* 추천 카드 (JS 생성 마크업) */
+#recGrid .card{position:relative;overflow:hidden;padding:22px}
+#recGrid .card::before{content:"";position:absolute;inset:0 0 auto 0;height:130px;background:linear-gradient(160deg,color-mix(in srgb,var(--brand) 12%, var(--surface)),transparent 92%);pointer-events:none}
+#recGrid .card[data-bucket]:first-child::before{background:linear-gradient(160deg,color-mix(in srgb,var(--brand) 18%, var(--surface)),color-mix(in srgb,var(--accent) 10%, transparent) 60%,transparent 95%)}
+#recGrid .match-head{gap:10px}
+#recGrid .mini-grid{grid-template-columns:1fr;gap:0}
+#recGrid .kv b{white-space:nowrap}
+#recGrid .rec-title{font-size:17.5px}
+#recGrid .big-emoji{box-shadow:0 4px 14px -6px rgba(17,24,39,.25)}
+#recGrid .hl{margin-top:10px}
+#recGrid .card>.btn-row{padding-top:16px;gap:8px}
+#recGrid .card>.btn-row .btn{flex:1 1 auto}
 .kv{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:6px 0;border-bottom:1px dashed var(--line)}
 .kv:last-child{border-bottom:0}
 .kv span{color:var(--muted);font-weight:600}
@@ -331,9 +353,14 @@ h1.hero-title em{font-style:normal;color:var(--brand);white-space:nowrap;backgro
 .hl span{font-size:11.5px;font-weight:600;padding:5px 9px;border-radius:8px;background:var(--bg-soft);color:var(--ink-2)}
 #recGrid .card{display:flex;flex-direction:column}
 #recGrid .card>.btn-row{margin-top:auto;padding-top:18px}
-#planCards .card{display:flex;flex-direction:column;height:100%}
+#planCards{align-items:stretch}
+#planCards .card{display:flex;flex-direction:column;height:100%;padding:26px 24px}
+#planCards .card ul{flex:1 1 auto}
 #planCards .card .btn{margin-top:auto}
 #planCards .card ul{gap:7px!important}
+#planCards .card[data-plan="standard"]{background:linear-gradient(175deg,#f4f9ff 0%,var(--surface) 62%);box-shadow:0 20px 44px -30px rgba(49,130,246,.65)}
+html[data-theme="dark"] #planCards .card[data-plan="standard"]{background:linear-gradient(175deg,#152238 0%,var(--surface) 62%)}
+@media (prefers-color-scheme: dark){ html[data-theme="auto"] #planCards .card[data-plan="standard"]{background:linear-gradient(175deg,#152238 0%,var(--surface) 62%)} }
 
 /* ---------------- plan ---------------- */
 .dday{position:relative;overflow:hidden;display:flex;align-items:center;gap:20px;padding:24px 26px;border-radius:var(--r-xl);background:linear-gradient(125deg,#1b2431,#28344a 55%,#1f2f4d);color:#fff;box-shadow:0 24px 50px -30px rgba(23,32,48,.9)}
@@ -610,7 +637,7 @@ tfoot td{font-weight:800;border-top:1.5px solid var(--line-strong);border-bottom
         <button class="btn btn-ghost btn-sm" type="button" id="resetPrefs">선택 초기화</button>
       </div>
 
-      <div class="card mt24">
+      <div class="card mt24 prefs">
         <fieldset class="fieldset">
           <legend>기간 <span class="tag">필수</span></legend>
           <div class="chips" data-group="scope">
