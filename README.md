@@ -1,5 +1,8 @@
 # 버킷메이트 (bucket-concierge)
 
+**라이브 데모: https://lepion2-beep.github.io/bucket-mate/** (GitHub Pages · 정적 배포 · 모의 결제 모드)
+
+
 버킷리스트 추천 → D-Day 준비 체크리스트 → 시간대별 일정 → 예약 연결 → 컨시어지 요청서 → **이용권 결제**까지 한 페이지에서 동작하는 웹 서비스입니다.
 정적 파일 하나(`index.html`)로 화면이 돌아가고, 결제 승인만 서버 함수(`/api/confirm`)가 처리합니다.
 
