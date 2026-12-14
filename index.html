@@ -150,7 +150,8 @@ img,svg{max-width:100%;display:block}
 @media (min-width:880px){ .hd-nav{display:flex} }
 .ic-btn{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:15px;color:var(--ink-2);background:var(--surface-2);transition:background .15s,color .15s}
 .ic-btn:hover{background:var(--bg-soft-2);color:var(--ink)}
-.hd-cta{display:none}
+.hd-cta{display:inline-flex}
+@media (max-width:359px){ .hd-cta{display:none} }
 @media (min-width:560px){ .hd-cta{display:inline-flex} }
 
 /* ---------------- buttons ---------------- */
@@ -2443,7 +2444,21 @@ const BASE_PREP = {
     const items = base.concat(b.extraPrep || []);
     const map = {};
     items.forEach((it) => { map[it.t] = it; });
-    return Object.keys(map).map((k) => map[k]).sort((x, y) => y.d - x.d);
+    const list = Object.keys(map).map((k) => map[k]).sort((x, y) => y.d - x.d);
+    // 같은 준비를 두 번 보여주지 않도록 핵심 항목 기준으로 중복 제거(먼저 나온 항목 유지)
+    const GROUPS = [["여권"], ["eSIM", "로밍"], ["항공"], ["숙소"], ["여행자보험"], ["수하물"]];
+    const seen = {};
+    return list.filter(function (it) {
+      for (let i = 0; i < GROUPS.length; i++) {
+        const g = GROUPS[i];
+        if (g.some(function (k) { return it.t.indexOf(k) > -1; })) {
+          if (seen[g[0]]) return false;
+          seen[g[0]] = true;
+          return true;
+        }
+      }
+      return true;
+    });
   }
   function checkKey(b, t) { return b.id + "|" + t; }
 
