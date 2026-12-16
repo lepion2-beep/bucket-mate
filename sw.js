@@ -1,6 +1,6 @@
 /* 버킷메이트 서비스워커 — 정적 파일 캐시 (네트워크 우선, 실패 시 캐시)
    캐시 버전을 올리면 새 배포가 반영됩니다. */
-const CACHE = "bucketmate-v2";
+const CACHE = "bucketmate-v3";
 const ASSETS = [
   "./",
   "./index.html",
